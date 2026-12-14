@@ -1,0 +1,157 @@
+@import url("https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600&display=swap");
+
+:root {
+  --navy: #000080;
+  --navy-deep: #0b0b4a;
+  --blue: #1f6fc2;
+  --green: #2f9e3a;
+  --green-light: #7ed957;
+  --ink: #1d2340;
+  --gray: #6b7078;
+  --line: #d9e2e7;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* พื้นหลังหน้าเว็บ */
+html {
+  background:
+    radial-gradient(800px 420px at 90% 0%, rgba(126, 217, 87, 0.22), transparent 70%),
+    radial-gradient(800px 420px at 0% 100%, rgba(31, 111, 194, 0.15), transparent 70%),
+    #f2f7f5;
+  min-height: 100%;
+}
+
+/* ใช้ body เป็นการ์ดฟอร์มกลางหน้าจอ */
+body {
+  max-width: 800px;
+  margin: 40px auto;
+  padding: 0 40px 36px;
+  overflow: hidden;
+  font-family: "Prompt", system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 2.3;
+  color: var(--ink);
+  background: #fff;
+  border-radius: 24px;
+  box-shadow: 0 16px 40px rgba(26, 26, 140, 0.12);
+}
+
+/* หัวข้อ: แถบกรมท่าเต็มความกว้างการ์ด */
+h1 {
+  margin: 0 -40px 32px;
+  padding: 30px 24px;
+  text-align: center;
+  font-size: clamp(20px, 3.4vw, 28px);
+  font-weight: 600;
+  line-height: 1.4;
+  color: #fff;
+  background: linear-gradient(135deg, var(--navy-deep), var(--navy) 55%, var(--blue));
+  border-bottom: 5px solid var(--green);
+}
+
+/* ลดช่องว่าง: <br><br> ให้เหลือบรรทัดเดียว */
+br + br {
+  display: none;
+}
+
+/* ป้ายชื่อ */
+label {
+  display: inline-block;
+  width: 250px;
+  font-weight: 500;
+  color: var(--navy);
+  vertical-align: middle;
+}
+
+/* ช่องกรอกและช่องเลือก */
+input[type="text"],
+select {
+  width: calc(100% - 270px);
+  height: 44px;
+  padding: 0 14px;
+  margin: 4px 0;
+  font: inherit;
+  line-height: normal;
+  color: var(--ink);
+  background: #fff;
+  border: 1.5px solid var(--line);
+  border-radius: 12px;
+  vertical-align: middle;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+input[type="text"]::placeholder {
+  color: #a3a9b5;
+}
+
+input[type="text"]:hover,
+select:hover {
+  border-color: var(--green);
+}
+
+input[type="text"]:focus-visible,
+select:focus-visible {
+  outline: none;
+  border-color: var(--blue);
+  box-shadow: 0 0 0 4px rgba(31, 111, 194, 0.18);
+}
+
+/* ตัวเลือกประเภททุน */
+input[type="radio"] {
+  width: 18px;
+  height: 18px;
+  margin: 0 8px 0 4px;
+  accent-color: var(--green);
+  vertical-align: middle;
+  cursor: pointer;
+}
+
+input[type="radio"]:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 2px;
+}
+
+/* หน้าจอเล็ก: ป้ายชื่ออยู่บน ช่องกรอกอยู่ล่าง */
+@media (max-width: 700px) {
+  body {
+    margin: 0;
+    padding: 0 20px 28px;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  h1 {
+    margin: 0 -20px 24px;
+  }
+
+  label {
+    display: block;
+    width: 100%;
+    line-height: 1.6;
+    margin-top: 10px;
+  }
+
+  input[type="text"],
+  select {
+    width: 100%;
+  }
+}
+
+.btn {
+  padding: 12px 24px;
+  background-color: #287ad2;
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: 500;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+/* สีปุ่มเมื่อเอาเมาส์ชี้ */
+.btn:hover {
+  background-color: #003d82;
+}
