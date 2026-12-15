@@ -1,0 +1,320 @@
+@import url("https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&display=swap");
+
+:root {
+  --navy: #000080;
+  --blue-btn: #1f75cf;
+  --blue-btn-hover: #155aa3;
+  --text-main: #1f2937;
+  --text-muted: #5f6773;
+  --bg-page: #f8fafc;
+  --bg-card: #ffffff;
+  --bg-box: #f9fbfe;
+  --border-light: #e2e8f0;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background-color: var(--bg-page);
+}
+
+body {
+  max-width: 860px;
+  margin: 36px auto 48px;
+  padding: 36px 40px;
+  font-family: "Prompt", system-ui, -apple-system, sans-serif;
+  font-size: 16px;
+  line-height: 1.7;
+  color: var(--text-main);
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-light);
+  border-radius: 16px;
+  box-shadow: 0 8px 24px rgba(0, 0, 128, 0.05);
+  overflow-wrap: break-word;
+  word-break: break-word;
+}
+
+h1 {
+  margin: 0 0 22px;
+  text-align: center;
+  font-size: clamp(20px, 3vw, 26px);
+  font-weight: 700;
+  line-height: 1.45;
+  color: var(--navy);
+  overflow-wrap: break-word;
+}
+
+/* ส่วนเกณฑ์การประเมิน: จัดอยู่ตรงกลางการ์ด */
+.criteria-section {
+  max-width: 720px;
+  margin: 0 auto 28px;
+  padding: 16px 22px;
+  background-color: var(--bg-box);
+  border: 1px solid var(--border-light);
+  border-left: 4px solid var(--navy);
+  border-radius: 10px;
+}
+
+.criteria-lead {
+  margin: 0 0 8px;
+  font-weight: 500;
+  color: var(--text-main);
+}
+
+.criteria-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.criteria-list li {
+  margin: 6px 0;
+  line-height: 1.65;
+  overflow-wrap: break-word;
+}
+
+/* ตั้งแต่ส่วนที่ 1 ลงไป: ขยับเข้ามา 5% และกันล้นบรรทัด */
+.part1-section,
+.aspect-section {
+  width: 95%;
+  max-width: 100%;
+  margin-left: 5%;
+  overflow-wrap: break-word;
+  word-break: break-word;
+}
+
+h2 {
+  margin: 24px 0 10px;
+  padding-bottom: 8px;
+  font-size: clamp(18px, 2.5vw, 21px);
+  font-weight: 600;
+  line-height: 1.45;
+  color: var(--navy);
+  border-bottom: 2px solid #e6eef8;
+  overflow-wrap: break-word;
+}
+
+p {
+  margin: 12px 0 6px;
+  line-height: 1.65;
+  overflow-wrap: break-word;
+}
+
+/* ตัวเลือก radio: ขยับเข้ามาอีก 5% และไม่ให้ล้นบรรทัด */
+label {
+  display: block;
+  width: 95%;
+  max-width: 100%;
+  margin-left: 5%;
+  margin-top: 6px;
+  line-height: 1.7;
+  cursor: pointer;
+  overflow-wrap: break-word;
+  word-break: break-word;
+}
+
+input[type="radio"] {
+  width: 17px;
+  height: 17px;
+  margin-right: 8px;
+  accent-color: var(--blue-btn);
+  vertical-align: middle;
+  cursor: pointer;
+}
+
+/* ช่องกรอกข้อความไม่ให้ล้นออกนอกกรอบ */
+input[type="text"] {
+  display: block;
+  width: 95%;
+  max-width: 520px;
+  height: 40px;
+  margin: 8px 0 14px 5%;
+  padding: 0 12px;
+  font-family: inherit;
+  font-size: 15px;
+  color: var(--text-main);
+  background-color: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+input[type="text"]:focus {
+  outline: none;
+  border-color: var(--blue-btn);
+  box-shadow: 0 0 0 3px rgba(31, 117, 207, 0.15);
+}
+
+/* ตารางประเมินคะแนน 1-5 */
+.table-responsive {
+  width: 100%;
+  overflow-x: auto;
+  margin: 16px 0 24px;
+}
+
+.rating-table {
+  width: 100%;
+  min-width: 660px;
+  border-collapse: collapse;
+  background-color: var(--bg-card);
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.rating-table th,
+.rating-table td {
+  border: 1px solid #cbd5e1;
+  padding: 10px;
+  vertical-align: middle;
+}
+
+.rating-table thead th {
+  background-color: #f1f5f9;
+  color: var(--navy);
+  font-weight: 600;
+  text-align: center;
+}
+
+.rating-table thead th span {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+.rating-table tbody td:first-child {
+  text-align: left;
+  color: var(--text-main);
+}
+
+.rating-table tbody td label {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 44px;
+  margin: 0;
+  padding: 0;
+}
+
+.rating-table tbody td input[type="radio"] {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+}
+
+/* กล่องสรุปคะแนนและสถานะผ่าน/ไม่ผ่าน */
+.summary-box {
+  margin-top: 20px;
+  padding: 16px 20px;
+  background-color: var(--bg-box);
+  border: 1px solid var(--border-light);
+  border-left: 4px solid var(--navy);
+  border-radius: 10px;
+  line-height: 1.7;
+}
+
+.summary-box p {
+  margin: 6px 0;
+}
+
+.result-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.result-option {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  width: auto;
+  margin: 0;
+  color: var(--text-main);
+  cursor: default;
+}
+
+.badge-pass,
+.badge-fail {
+  padding: 2px 8px;
+  border-radius: 6px;
+  font-weight: 600;
+  color: #64748b;
+  transition: all 0.2s ease;
+}
+
+.badge-pass.is-active {
+  color: #15803d;
+  background-color: #dcfce7;
+}
+
+.badge-fail.is-active {
+  color: #b91c1c;
+  background-color: #fee2e2;
+}
+
+/* ปุ่มบันทึกอยู่ตรงกลาง */
+.btn {
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  margin: 32px auto 0;
+  padding: 11px 36px;
+  background-color: var(--blue-btn);
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 500;
+  text-decoration: none;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.btn:hover {
+  background-color: var(--blue-btn-hover);
+}
+
+@media (max-width: 640px) {
+  body {
+    margin: 12px;
+    padding: 20px 14px;
+    border-radius: 12px;
+  }
+
+  .criteria-section {
+    padding: 14px 16px;
+  }
+
+  .part1-section,
+  .aspect-section {
+    width: 95%;
+    margin-left: 5%;
+  }
+
+  label {
+    width: 95%;
+    margin-left: 5%;
+  }
+
+  .rating-table tbody td label {
+    width: 100%;
+    margin-left: 0;
+  }
+
+  .result-option {
+    width: auto;
+    margin-left: 0;
+  }
+
+  input[type="text"] {
+    width: 95%;
+    min-width: 0;
+    margin-left: 5%;
+  }
+}

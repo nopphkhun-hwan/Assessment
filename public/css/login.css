@@ -66,6 +66,16 @@ label {
   vertical-align: middle;
 }
 
+/* ให้ label ที่มีปุ่ม radio กว้างเต็มบรรทัด และตัวอักษรเป็นสีดำ */
+label:has(input[type="radio"]) {
+  display: block;
+  width: 100%;
+  color: #111111;
+  line-height: 1.7;
+  margin-bottom: 6px;
+  cursor: pointer;
+}
+
 /* ช่องกรอกและช่องเลือก */
 input[type="text"],
 select {
@@ -141,11 +151,17 @@ input[type="radio"]:focus-visible {
 }
 
 .btn {
-  padding: 12px 24px;
+  display: block;
+  width: fit-content;
+  text-decoration: none;
+  margin: 24px auto 0;
+  padding: 12px 32px;
   background-color: #287ad2;
   color: #ffffff;
+  font-family: inherit;
   font-size: 16px;
   font-weight: 500;
+  border: none;
   border-radius: 8px;
   cursor: pointer;
   transition: background-color 0.2s ease;
