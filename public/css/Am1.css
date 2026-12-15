@@ -25,7 +25,7 @@ html {
 body {
   max-width: 860px;
   margin: 36px auto 48px;
-  padding: 36px 40px;
+  padding: 36px 44px;
   font-family: "Prompt", system-ui, -apple-system, sans-serif;
   font-size: 16px;
   line-height: 1.7;
@@ -35,7 +35,6 @@ body {
   border-radius: 16px;
   box-shadow: 0 8px 24px rgba(0, 0, 128, 0.05);
   overflow-wrap: break-word;
-  word-break: break-word;
 }
 
 h1 {
@@ -45,13 +44,12 @@ h1 {
   font-weight: 700;
   line-height: 1.45;
   color: var(--navy);
-  overflow-wrap: break-word;
 }
 
-/* ส่วนเกณฑ์การประเมิน: จัดอยู่ตรงกลางการ์ด */
+/* ส่วนเกณฑ์การประเมิน: จัดให้อยู่แนวเดียวกับเนื้อหาด้านล่าง */
 .criteria-section {
-  max-width: 720px;
-  margin: 0 auto 28px;
+  width: 100%;
+  margin: 0 0 28px;
   padding: 16px 22px;
   background-color: var(--bg-box);
   border: 1px solid var(--border-light);
@@ -74,47 +72,38 @@ h1 {
 .criteria-list li {
   margin: 6px 0;
   line-height: 1.65;
-  overflow-wrap: break-word;
 }
 
-/* ตั้งแต่ส่วนที่ 1 ลงไป: ขยับเข้ามา 5% และกันล้นบรรทัด */
+/* ให้ทุกส่วนหลักมีความกว้าง 100% ตรงแนวซ้าย-ขวาเท่ากัน */
 .part1-section,
 .aspect-section {
-  width: 95%;
-  max-width: 100%;
-  margin-left: 5%;
-  overflow-wrap: break-word;
-  word-break: break-word;
+  width: 100%;
+  margin-left: 0;
+  margin-right: 0;
 }
 
 h2 {
-  margin: 24px 0 10px;
+  margin: 24px 0 12px;
   padding-bottom: 8px;
   font-size: clamp(18px, 2.5vw, 21px);
   font-weight: 600;
   line-height: 1.45;
   color: var(--navy);
   border-bottom: 2px solid #e6eef8;
-  overflow-wrap: break-word;
 }
 
 p {
   margin: 12px 0 6px;
   line-height: 1.65;
-  overflow-wrap: break-word;
 }
 
-/* ตัวเลือก radio: ขยับเข้ามาอีก 5% และไม่ให้ล้นบรรทัด */
+/* ตัวเลือก radio: เยื้องซ้าย-ขวาสมมาตร */
 label {
   display: block;
-  width: 95%;
-  max-width: 100%;
-  margin-left: 5%;
-  margin-top: 6px;
+  width: calc(100% - 24px);
+  margin: 6px 0 0 24px;
   line-height: 1.7;
   cursor: pointer;
-  overflow-wrap: break-word;
-  word-break: break-word;
 }
 
 input[type="radio"] {
@@ -126,13 +115,13 @@ input[type="radio"] {
   cursor: pointer;
 }
 
-/* ช่องกรอกข้อความไม่ให้ล้นออกนอกกรอบ */
+/* ช่องกรอกข้อความให้ตรงแนวกับตัวเลือก */
 input[type="text"] {
   display: block;
-  width: 95%;
+  width: calc(100% - 24px);
   max-width: 520px;
   height: 40px;
-  margin: 8px 0 14px 5%;
+  margin: 8px 0 14px 24px;
   padding: 0 12px;
   font-family: inherit;
   font-size: 15px;
@@ -158,8 +147,9 @@ input[type="text"]:focus {
 
 .rating-table {
   width: 100%;
-  min-width: 660px;
+  min-width: 680px;
   border-collapse: collapse;
+  table-layout: fixed;
   background-color: var(--bg-card);
   font-size: 15px;
   line-height: 1.6;
@@ -168,8 +158,21 @@ input[type="text"]:focus {
 .rating-table th,
 .rating-table td {
   border: 1px solid #cbd5e1;
-  padding: 10px;
+  padding: 12px 10px;
   vertical-align: middle;
+}
+
+/* กำหนดสัดส่วนคอลัมน์ให้ตรงกันทุกตารางและไม่ตัดคำ */
+.rating-table thead th:first-child,
+.rating-table tbody td:first-child {
+  width: auto;
+}
+
+.rating-table thead th:not(:first-child),
+.rating-table tbody td:not(:first-child) {
+  width: 78px;
+  text-align: center;
+  word-break: keep-all;
 }
 
 .rating-table thead th {
@@ -177,17 +180,22 @@ input[type="text"]:focus {
   color: var(--navy);
   font-weight: 600;
   text-align: center;
+  line-height: 1.4;
 }
 
 .rating-table thead th span {
-  font-size: 13px;
+  display: block;
+  margin-top: 2px;
+  font-size: 12.5px;
   font-weight: 500;
   color: var(--text-muted);
+  white-space: nowrap;
 }
 
 .rating-table tbody td:first-child {
   text-align: left;
   color: var(--text-main);
+  padding: 12px 14px;
 }
 
 .rating-table tbody td label {
@@ -291,15 +299,11 @@ input[type="text"]:focus {
     padding: 14px 16px;
   }
 
-  .part1-section,
-  .aspect-section {
-    width: 95%;
-    margin-left: 5%;
-  }
-
-  label {
-    width: 95%;
-    margin-left: 5%;
+  label,
+  input[type="text"] {
+    width: calc(100% - 12px);
+    min-width: 0;
+    margin-left: 12px;
   }
 
   .rating-table tbody td label {
@@ -310,11 +314,5 @@ input[type="text"]:focus {
   .result-option {
     width: auto;
     margin-left: 0;
-  }
-
-  input[type="text"] {
-    width: 95%;
-    min-width: 0;
-    margin-left: 5%;
   }
 }
